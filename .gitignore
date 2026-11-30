@@ -1,0 +1,18 @@
+# Local copies of the course material, for lookups only
+theory_md/
+exercises_md/
+
+# Created when the notebooks run
+data/
+checkpoints/
+figures/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Submission archive
+*.zip
