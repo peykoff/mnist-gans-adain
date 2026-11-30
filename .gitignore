@@ -16,3 +16,6 @@ __pycache__/
 
 # Submission archive
 *.zip
+
+# Claude Code project instructions (local only)
+CLAUDE.md
