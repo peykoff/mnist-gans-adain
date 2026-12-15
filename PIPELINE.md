@@ -35,7 +35,7 @@ Use only concepts from `Theory/` and code from `Exercices/`. If a technique is n
 
 **Slides first, papers only if simple.** The `Theory/` folder also contains papers (`styleGAN.pdf`, `StyleGAN2.pdf`, `StyleGAN3.pdf`, `style_transfer_network.pdf`). Use them only to understand what a slide shows, not as a source of extra techniques. If a paper detail is needed (e.g. the FID formula, which the slide names but doesn't write out), keep it short and simple.
 
-**Avoid (not seen at lecture)**: WGAN / WGAN-GP / hinge loss, spectral normalization, label smoothing tricks, TTUR, AC-GAN / projection discriminator, self-attention, Inception Score, ready-made FID packages (`torch-fidelity`, `pytorch-fid`, `torchmetrics` FID). Implement FID yourself with your own classifier's features.
+**Avoid (not seen at lecture)**: WGAN / WGAN-GP / hinge loss, spectral normalization, label smoothing tricks, TTUR, AC-GAN / projection discriminator, self-attention *inside a GAN* (attention is in the lectures, `Attention_and_Transformers_partII.pdf`, but only for translation, captioning and Transformers — never applied to GANs), Inception Score, ready-made FID packages (`torch-fidelity`, `pytorch-fid`, `torchmetrics` FID). Implement FID yourself with your own classifier's features.
 
 ---
 
