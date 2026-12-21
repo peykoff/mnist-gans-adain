@@ -1,7 +1,6 @@
 # GANs and AdaIN style transfer on MNIST and paintings
 
 Final project of **Advanced Machine Learning & Deep Learning** (SUPSI). Four tasks: explore MNIST, train a GAN, condition it on the digit label, and build an AdaIN style-transfer network.
-Everything is built from the course slides and exercise notebooks; the source of each piece of code is cited in the notebooks.
 
 <p align="center">
   <img src="assets/cgan_samples_per_class.png" width="48%" alt="Conditional GAN: 16 samples for each digit 0–9">
