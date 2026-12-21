@@ -100,9 +100,3 @@ Approximate times on an Apple GPU: 03 ≈ 13 min, 04 ≈ 15 min, 05 ≈ 1 h (set
 Folders created at runtime: `data/`, `checkpoints/`, `figures/` (git-ignored). `assets/` holds the images of this README.
 
 Project brief: [GAN.pdf](GAN.pdf) · development guide: [PIPELINE.md](PIPELINE.md).
-
-## Submission
-
-```bash
-zip GAN_final.zip *.ipynb README.md
-```
