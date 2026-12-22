@@ -26,7 +26,7 @@ Final project of **Advanced Machine Learning & Deep Learning** (SUPSI). Four tas
 
 ## Measuring a generator
 
-A GAN's losses say who is winning between D and G, not how good the images are. Notebook 02 trains a **judge classifier** (MLP + BatchNorm + Dropout, from the exercises) and uses it three ways:
+A GAN's losses say who is winning between D and G, not how good the images are. Notebook 02 trains a **judge classifier** (MLP + BatchNorm + Dropout) and uses it three ways:
 
 - the **predicted-label histogram** shows which digits are missing (mode collapse);
 - **label accuracy** checks that the conditional GAN draws the digit it was asked for;
@@ -64,9 +64,9 @@ Its mistakes are mostly clean images of a neighbouring digit (4→9, 5→6, 7→
 **AdaIN** gives the content's VGG features the per-channel mean and standard deviation of the style's:
 AdaIN(x, y) = σ(y) · (x − μ(x)) / σ(x) + μ(y).
 
-**Step A: optimization.** The class style-transfer loop, with the content target replaced by AdaIN(f(content), f(style)). Compared with the class baseline, the dog stays sharper and the style becomes fine strokes. The ablation (right) uses *no style loss at all* and is already stylized: the style lives in those channel statistics.
+**Step A: optimization.** The image is optimized pixel by pixel (VGG content loss + Gram style loss), with the content target replaced by AdaIN(f(content), f(style)). Compared with the usual content target (baseline), the dog stays sharper and the style becomes fine strokes. The ablation (right) uses *no style loss at all* and is already stylized: the style lives in those channel statistics.
 
-<p align="center"><img src="assets/adain_step_a.jpg" width="85%" alt="Content, style, class baseline, Step A and Step A without style loss"></p>
+<p align="center"><img src="assets/adain_step_a.jpg" width="85%" alt="Content, style, baseline, Step A and Step A without style loss"></p>
 
 **Step B: a trained decoder.** Frozen VGG encoder → AdaIN → decoder, trained once (3 000 iterations, 48 min on an Apple GPU) on Caltech101 photos and 13 paintings. Kandinsky's *Composition 7*, *The Scream* and *The Great Wave* were held out to test unseen styles.
 
@@ -76,15 +76,15 @@ Does the output really depend on the style? Each output (row) should be closest 
 
 It is in 5 of 6 cases, including 2 of the 3 unseen paintings. The Great Wave fails: its blue is lost. After only 300 iterations the decoder ignored the style entirely, so training length mattered most.
 
-Against the class notebook's pretrained per-style networks (top), our single decoder (bottom) keeps the content better but stylizes less: it transfers colours and fine texture, not the painting's large shapes.
+Against pretrained fast style-transfer networks, one per style (top), our single decoder (bottom) keeps the content better but stylizes less: it transfers colours and fine texture, not the painting's large shapes.
 
-<p align="center"><img src="assets/adain_vs_fast_style_transfer.jpg" width="90%" alt="Class TransformerNet vs AdaIN decoder on 4 styles"></p>
+<p align="center"><img src="assets/adain_vs_fast_style_transfer.jpg" width="90%" alt="Per-style TransformerNet vs AdaIN decoder on 4 styles"></p>
 
 | Method | Time per image | Styles |
 |---|---|---|
-| optimization, Gram loss (class) | ~3 min | any |
+| optimization, Gram loss (baseline) | ~3 min | any |
 | Step A: optimization, AdaIN target | ~3 min | any |
-| fast style transfer (class) | 41 ms | one network per style |
+| fast style transfer (TransformerNet) | 41 ms | one network per style |
 | **Step B: encoder → AdaIN → decoder** | **110 ms** | **any, trained once** |
 
 ## Running the notebooks
@@ -99,4 +99,4 @@ jupyter nbconvert --to notebook --execute --inplace 03_task2_gan.ipynb
 Approximate times on an Apple GPU: 03 ≈ 13 min, 04 ≈ 15 min, 05 ≈ 1 h (set `TRAIN_DECODER = False` to reuse the saved decoder).
 Folders created at runtime: `data/`, `checkpoints/`, `figures/` (git-ignored). `assets/` holds the images of this README.
 
-Project brief: [GAN.pdf](GAN.pdf) · development guide: [PIPELINE.md](PIPELINE.md).
+Project brief: [GAN.pdf](GAN.pdf).

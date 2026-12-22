@@ -19,3 +19,6 @@ __pycache__/
 
 # Claude Code project instructions (local only)
 CLAUDE.md
+
+# Study guide: slides to read and exercise cells reused (local only)
+PIPELINE.md
